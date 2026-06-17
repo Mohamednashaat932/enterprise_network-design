@@ -45,12 +45,12 @@ B-Jeddah (1.130) ── ISP2 ──────── B-Mekka (1.128)
 - **Access:** ACC-HR · ACC-IT · ACC-FIN · ACC-SALES · ACC-VOICE · SERVER-SWITCH
 - **VLANs:** HR `192.168.10.0/24` · IT `192.168.20.0/24` · FIN `192.168.30.0/24` · SALES `192.168.40.0/24`
 
-### 🕌 Branch — Mekka
+### 🟢 Branch — Mekka
 - **Distribution:** DIST5 + DIST4 — dual L3, HSRP Active/Standby
 - **Core L2:** IOU1 · IOU2
 - **VLANs:** USERS `90.0.10.0/24` · IT `90.0.20.0/24` · HR `90.0.30.0/24` · SALES `90.0.40.0/24` · DC `90.0.99.0/24`
 
-### 🕌 Branch — Jeddah
+### 🟢 Branch — Jeddah
 - **Distribution:** DIST3 · **Access:** B-1
 - **VLANs:** HR `19.0.10.0/24` · IT `19.0.20.0/24` · FIN `19.0.30.0/24` · SALES `19.0.40.0/24` · SERVER `19.0.99.0/24`
 
@@ -107,4 +107,4 @@ B-Jeddah (1.130) ── ISP2 ──────── B-Mekka (1.128)
 
 ## 👤 Author
 
-**Muhamed** — Network Engineering Student | Cisco IOS | GNS3 & Packet Tracer
+**Mohamed Nashaat** — Network Engineer | Cisco IOS | GNS3 & Packet Tracer
