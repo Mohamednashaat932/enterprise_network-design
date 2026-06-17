@@ -1,0 +1,56 @@
+Jun 16 00:42:34.740 HYPERVISOR: Release 0.2.17-x86/Windows (tag 2017072410)
+Jun 16 00:42:34.741 HYPERVISOR: Started on IP = 127.0.0.1, TCP port = 45559.
+Jun 16 00:42:34.742 HYPERVISOR: exec_cmd: hypervisor version 
+Jun 16 00:42:34.743 HYPERVISOR: exec_cmd: hypervisor working_dir D:\ITI labs\enterprise_network-design\project-files\dynamips 
+Jun 16 00:42:34.743 GENERAL: working_dir=D:\ITI labs\enterprise_network-design\project-files\dynamips
+Jun 16 00:42:34.743 HYPERVISOR: exec_cmd: hypervisor working_dir D:\ITI labs\enterprise_network-design\project-files\dynamips\35ab7f80-ea7e-4fdd-80a6-5febb7016f6f 
+Jun 16 00:42:34.743 GENERAL: working_dir=D:\ITI labs\enterprise_network-design\project-files\dynamips\35ab7f80-ea7e-4fdd-80a6-5febb7016f6f
+Jun 16 00:42:34.744 HYPERVISOR: exec_cmd: vm create DHCP 2 c7200 
+Jun 16 00:42:34.745 VM: VM DHCP created.
+Jun 16 00:42:34.745 HYPERVISOR: exec_cmd: vm set_con_tcp_port DHCP 5018 
+Jun 16 00:42:34.746 HYPERVISOR: exec_cmd: c7200 get_mac_addr DHCP 
+Jun 16 00:42:34.746 HYPERVISOR: exec_cmd: vm get_status DHCP 
+Jun 16 00:42:34.746 HYPERVISOR: exec_cmd: vm slot_add_binding DHCP 0 0 C7200-IO-FE 
+Jun 16 00:42:34.746 HYPERVISOR: exec_cmd: vm set_disk0 DHCP 0 
+Jun 16 00:42:34.747 HYPERVISOR: exec_cmd: vm set_exec_area DHCP 64 
+Jun 16 00:42:34.747 HYPERVISOR: exec_cmd: vm get_status DHCP 
+Jun 16 00:42:34.747 HYPERVISOR: exec_cmd: vm set_idle_pc DHCP 0x60779800 
+Jun 16 00:42:34.748 HYPERVISOR: exec_cmd: vm set_ios DHCP C:/Users/0xNyteW0lf/GNS3/images/IOS/c7200-adventerprisek9_sna-mz.150-1.M.image 
+Jun 16 00:42:34.748 HYPERVISOR: exec_cmd: c7200 set_mac_addr DHCP ca02.33c0.0000 
+Jun 16 00:42:34.748 HYPERVISOR: exec_cmd: vm set_nvram DHCP 512 
+Jun 16 00:42:34.748 HYPERVISOR: exec_cmd: vm set_ram DHCP 512 
+Jun 16 00:42:34.748 HYPERVISOR: exec_cmd: vm get_status DHCP 
+Jun 16 00:42:34.748 HYPERVISOR: exec_cmd: vm slot_add_binding DHCP 1 0 PA-2FE-TX 
+Jun 16 00:42:38.968 HYPERVISOR: exec_cmd: nio create_udp udp-39f49ee3-5a22-4aa1-9ffb-433385511b94 10015 127.0.0.1 10016 
+Jun 16 00:42:39.290 HYPERVISOR: exec_cmd: vm slot_add_nio_binding DHCP 0 0 udp-39f49ee3-5a22-4aa1-9ffb-433385511b94 
+Jun 16 00:42:39.291 HYPERVISOR: exec_cmd: vm get_status DHCP 
+Jun 16 00:42:55.731 HYPERVISOR: exec_cmd: vm set_ghost_status DHCP 2 
+Jun 16 00:42:55.731 HYPERVISOR: exec_cmd: vm set_ghost_file DHCP D:\ITI labs\enterprise_network-design\project-files\dynamips\c7200-adventerprisek9_sna-mz.150-1.M.image-512.ghost 
+Jun 16 00:42:55.731 HYPERVISOR: exec_cmd: vm get_status DHCP 
+Jun 16 00:42:55.732 HYPERVISOR: exec_cmd: vm set_config DHCP configs\i2_startup-config.cfg configs\i2_private-config.cfg 
+Jun 16 00:42:55.732 HYPERVISOR: exec_cmd: vm start DHCP 
+Jun 16 00:43:26.247 HYPERVISOR: exec_cmd: vm extract_config DHCP 
+Jun 16 02:29:28.615 HYPERVISOR: exec_cmd: vm extract_config DHCP 
+Jun 16 04:21:47.894 HYPERVISOR: exec_cmd: vm set_ios DHCP C:/Users/0xNyteW0lf/GNS3/images/IOS/c7200-adventerprisek9_sna-mz.150-1.M.image 
+Jun 16 04:57:04.449 HYPERVISOR: exec_cmd: vm extract_config DHCP 
+Jun 16 05:05:51.534 HYPERVISOR: exec_cmd: vm get_status DHCP 
+Jun 16 05:05:51.534 HYPERVISOR: exec_cmd: vm stop DHCP 
+Jun 16 05:05:51.754 VM: VM DHCP shutdown.
+Jun 16 05:05:51.756 HYPERVISOR: exec_cmd: vm extract_config DHCP 
+Jun 16 05:06:01.599 HYPERVISOR: exec_cmd: vm set_ghost_status DHCP 2 
+Jun 16 05:06:01.599 HYPERVISOR: exec_cmd: vm set_ghost_file DHCP D:\ITI labs\enterprise_network-design\project-files\dynamips\c7200-adventerprisek9_sna-mz.150-1.M.image-512.ghost 
+Jun 16 05:06:01.600 HYPERVISOR: exec_cmd: vm get_status DHCP 
+Jun 16 05:06:01.601 HYPERVISOR: exec_cmd: vm set_config DHCP configs\i2_startup-config.cfg configs\i2_private-config.cfg 
+Jun 16 05:06:01.601 HYPERVISOR: exec_cmd: vm start DHCP 
+Jun 16 05:06:31.900 HYPERVISOR: exec_cmd: vm extract_config DHCP 
+Jun 16 05:26:23.217 HYPERVISOR: exec_cmd: vm get_status DHCP 
+Jun 16 05:26:23.217 HYPERVISOR: exec_cmd: vm stop DHCP 
+Jun 16 05:26:23.375 VM: VM DHCP shutdown.
+Jun 16 05:26:23.376 HYPERVISOR: exec_cmd: vm extract_config DHCP 
+Jun 16 05:26:24.685 HYPERVISOR: exec_cmd: vm get_status DHCP 
+Jun 16 05:26:24.685 HYPERVISOR: exec_cmd: vm extract_config DHCP 
+Jun 16 05:26:24.687 HYPERVISOR: exec_cmd: vm delete DHCP 
+Jun 16 05:26:24.687 VM: VM DHCP destroyed.
+Jun 16 05:26:24.688 HYPERVISOR: exec_cmd: hypervisor stop 
+Jun 16 05:26:25.131 HYPERVISOR: Stopped.
+Jun 16 05:26:25.131 GENERAL: reset done.

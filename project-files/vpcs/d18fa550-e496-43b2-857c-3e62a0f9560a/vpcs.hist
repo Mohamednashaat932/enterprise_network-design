@@ -1,0 +1,7 @@
+ip dhcp
+ping 19.0.10.1
+ping 19.0.20.1
+ping 19.0.99.1
+ping 19.0.99.2
+HR-10> ping 19.0.10.1
+q=4 ttl=255 time=0.993 ms

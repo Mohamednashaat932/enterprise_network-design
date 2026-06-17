@@ -1,0 +1,75 @@
+Jun 16 21:27:21.922 HYPERVISOR: Release 0.2.17-x86/Windows (tag 2017072410)
+Jun 16 21:27:21.923 HYPERVISOR: Started on IP = 127.0.0.1, TCP port = 49416.
+Jun 16 21:27:22.413 HYPERVISOR: exec_cmd: hypervisor version 
+Jun 16 21:27:22.413 HYPERVISOR: exec_cmd: hypervisor working_dir D:\ITI labs\enterprise_network-design\project-files\dynamips 
+Jun 16 21:27:22.414 GENERAL: working_dir=D:\ITI labs\enterprise_network-design\project-files\dynamips
+Jun 16 21:27:22.414 HYPERVISOR: exec_cmd: hypervisor working_dir D:\ITI labs\enterprise_network-design\project-files\dynamips\aa9749b6-0e20-4c29-b0a4-10518a3214e8 
+Jun 16 21:27:22.414 GENERAL: working_dir=D:\ITI labs\enterprise_network-design\project-files\dynamips\aa9749b6-0e20-4c29-b0a4-10518a3214e8
+Jun 16 21:27:22.541 HYPERVISOR: exec_cmd: vm create B-Mekka 5 c7200 
+Jun 16 21:27:22.547 VM: VM B-Mekka created.
+Jun 16 21:27:22.549 HYPERVISOR: exec_cmd: vm set_con_tcp_port B-Mekka 5031 
+Jun 16 21:27:22.549 HYPERVISOR: exec_cmd: c7200 get_mac_addr B-Mekka 
+Jun 16 21:27:22.550 HYPERVISOR: exec_cmd: vm get_status B-Mekka 
+Jun 16 21:27:22.551 HYPERVISOR: exec_cmd: vm slot_add_binding B-Mekka 0 0 C7200-IO-FE 
+Jun 16 21:27:22.553 HYPERVISOR: exec_cmd: vm set_disk0 B-Mekka 0 
+Jun 16 21:27:22.555 HYPERVISOR: exec_cmd: vm set_exec_area B-Mekka 64 
+Jun 16 21:27:22.556 HYPERVISOR: exec_cmd: vm get_status B-Mekka 
+Jun 16 21:27:22.557 HYPERVISOR: exec_cmd: vm set_idle_pc B-Mekka 0x60779800 
+Jun 16 21:27:22.560 HYPERVISOR: exec_cmd: vm set_ios B-Mekka C:/Users/0xNyteW0lf/GNS3/images/IOS/c7200-adventerprisek9_sna-mz.150-1.M.image 
+Jun 16 21:27:22.560 HYPERVISOR: exec_cmd: c7200 set_mac_addr B-Mekka ca05.4d5c.0000 
+Jun 16 21:27:22.562 HYPERVISOR: exec_cmd: vm set_nvram B-Mekka 512 
+Jun 16 21:27:22.563 HYPERVISOR: exec_cmd: vm set_ram B-Mekka 512 
+Jun 16 21:27:22.564 HYPERVISOR: exec_cmd: vm get_status B-Mekka 
+Jun 16 21:27:22.564 HYPERVISOR: exec_cmd: vm slot_add_binding B-Mekka 1 0 PA-2FE-TX 
+Jun 16 21:27:31.814 HYPERVISOR: exec_cmd: nio create_udp udp-cd14d574-34de-4f13-bee6-66d715f0de7f 10037 127.0.0.1 10038 
+Jun 16 21:27:33.145 HYPERVISOR: exec_cmd: vm slot_add_nio_binding B-Mekka 1 1 udp-cd14d574-34de-4f13-bee6-66d715f0de7f 
+Jun 16 21:27:33.145 HYPERVISOR: exec_cmd: vm get_status B-Mekka 
+Jun 16 21:27:33.198 HYPERVISOR: exec_cmd: nio create_udp udp-1e2df329-fcd5-4ec0-a25a-ffbbb13d9804 10040 127.0.0.1 10041 
+Jun 16 21:27:33.942 HYPERVISOR: exec_cmd: vm slot_add_nio_binding B-Mekka 0 0 udp-1e2df329-fcd5-4ec0-a25a-ffbbb13d9804 
+Jun 16 21:27:33.944 HYPERVISOR: exec_cmd: vm get_status B-Mekka 
+Jun 16 21:27:34.062 HYPERVISOR: exec_cmd: nio create_udp udp-6e56733c-47e8-4901-8372-f98d92945e1a 10043 127.0.0.1 10044 
+Jun 16 21:27:34.064 HYPERVISOR: exec_cmd: vm slot_add_nio_binding B-Mekka 1 0 udp-6e56733c-47e8-4901-8372-f98d92945e1a 
+Jun 16 21:27:34.065 HYPERVISOR: exec_cmd: vm get_status B-Mekka 
+Jun 16 21:27:59.306 HYPERVISOR: exec_cmd: vm set_ghost_status B-Mekka 2 
+Jun 16 21:27:59.306 HYPERVISOR: exec_cmd: vm set_ghost_file B-Mekka D:\ITI labs\enterprise_network-design\project-files\dynamips\c7200-adventerprisek9_sna-mz.150-1.M.image-512.ghost 
+Jun 16 21:27:59.307 HYPERVISOR: exec_cmd: vm get_status B-Mekka 
+Jun 16 21:27:59.307 HYPERVISOR: exec_cmd: vm set_config B-Mekka configs\i5_startup-config.cfg configs\i5_private-config.cfg 
+Jun 16 21:27:59.308 HYPERVISOR: exec_cmd: vm start B-Mekka 
+Jun 16 21:28:29.647 HYPERVISOR: exec_cmd: vm extract_config B-Mekka 
+Jun 16 21:32:59.710 HYPERVISOR: exec_cmd: vm extract_config B-Mekka 
+Jun 16 21:33:22.466 HYPERVISOR: exec_cmd: vm set_ghost_status B-Mekka 2 
+Jun 16 21:33:22.466 HYPERVISOR: exec_cmd: vm set_ghost_file B-Mekka D:\ITI labs\enterprise_network-design\project-files\dynamips\c7200-adventerprisek9_sna-mz.150-1.M.image-512.ghost 
+Jun 16 21:33:22.467 HYPERVISOR: exec_cmd: vm get_status B-Mekka 
+Jun 16 22:20:00.511 HYPERVISOR: exec_cmd: vm extract_config B-Mekka 
+Jun 16 22:20:30.525 HYPERVISOR: exec_cmd: vm extract_config B-Mekka 
+Jun 16 22:30:18.150 HYPERVISOR: exec_cmd: vm get_status B-Mekka 
+Jun 16 22:30:18.151 HYPERVISOR: exec_cmd: vm stop B-Mekka 
+Jun 16 22:30:18.394 VM: VM B-Mekka shutdown.
+Jun 16 22:30:18.394 HYPERVISOR: exec_cmd: vm extract_config B-Mekka 
+Jun 16 22:35:24.718 HYPERVISOR: exec_cmd: vm set_ghost_status B-Mekka 2 
+Jun 16 22:35:24.719 HYPERVISOR: exec_cmd: vm set_ghost_file B-Mekka D:\ITI labs\enterprise_network-design\project-files\dynamips\c7200-adventerprisek9_sna-mz.150-1.M.image-512.ghost 
+Jun 16 22:35:24.719 HYPERVISOR: exec_cmd: vm get_status B-Mekka 
+Jun 16 22:35:24.719 HYPERVISOR: exec_cmd: vm set_config B-Mekka configs\i5_startup-config.cfg configs\i5_private-config.cfg 
+Jun 16 22:35:24.719 HYPERVISOR: exec_cmd: vm start B-Mekka 
+Jun 16 22:36:25.029 HYPERVISOR: exec_cmd: vm extract_config B-Mekka 
+Jun 16 22:47:50.896 HYPERVISOR: exec_cmd: vm get_status B-Mekka 
+Jun 16 22:47:50.896 HYPERVISOR: exec_cmd: vm stop B-Mekka 
+Jun 16 22:47:51.053 VM: VM B-Mekka shutdown.
+Jun 16 22:47:51.054 HYPERVISOR: exec_cmd: vm extract_config B-Mekka 
+Jun 16 22:48:25.703 HYPERVISOR: exec_cmd: vm set_ghost_status B-Mekka 2 
+Jun 16 22:48:25.703 HYPERVISOR: exec_cmd: vm set_ghost_file B-Mekka D:\ITI labs\enterprise_network-design\project-files\dynamips\c7200-adventerprisek9_sna-mz.150-1.M.image-512.ghost 
+Jun 16 22:48:25.703 HYPERVISOR: exec_cmd: vm get_status B-Mekka 
+Jun 16 22:48:25.704 HYPERVISOR: exec_cmd: vm set_config B-Mekka configs\i5_startup-config.cfg configs\i5_private-config.cfg 
+Jun 16 22:48:25.704 HYPERVISOR: exec_cmd: vm start B-Mekka 
+Jun 16 22:49:26.032 HYPERVISOR: exec_cmd: vm extract_config B-Mekka 
+Jun 16 23:25:35.720 HYPERVISOR: exec_cmd: vm get_status B-Mekka 
+Jun 16 23:25:35.720 HYPERVISOR: exec_cmd: vm stop B-Mekka 
+Jun 16 23:25:36.007 VM: VM B-Mekka shutdown.
+Jun 16 23:25:36.008 HYPERVISOR: exec_cmd: vm extract_config B-Mekka 
+Jun 16 23:25:37.339 HYPERVISOR: exec_cmd: vm get_status B-Mekka 
+Jun 16 23:25:37.340 HYPERVISOR: exec_cmd: vm extract_config B-Mekka 
+Jun 16 23:25:37.348 HYPERVISOR: exec_cmd: vm delete B-Mekka 
+Jun 16 23:25:37.348 VM: VM B-Mekka destroyed.
+Jun 16 23:25:37.351 HYPERVISOR: exec_cmd: hypervisor stop 
+Jun 16 23:25:37.829 HYPERVISOR: Stopped.
+Jun 16 23:25:37.829 GENERAL: reset done.

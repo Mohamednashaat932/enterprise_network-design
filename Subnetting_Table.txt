@@ -1,0 +1,212 @@
+================================================================================
+           SUBNETTING TABLE — ENTERPRISE MULTI-BRANCH NETWORK
+         Routing: EIGRP (LAN Internal) + OSPF over GRE (Inter-site)
+================================================================================
+
+================================================================================
+1. ISP / WAN POINT-TO-POINT LINKS  (/30)
+================================================================================
+
+#   Network              Mask                  IP-1                    IP-2                  Broadcast        Description
+--  -------------------  --------------------  ----------------------  --------------------  ---------------  ----------------------------------
+1   192.168.1.128 /30   255.255.255.252       192.168.1.129 (HQ)      192.168.1.130 (Jed)  192.168.1.131    ISP1 — HQ-Riyadh f1/1 <-> B-Mekka f1/1
+2   10.0.0.0 /30        255.255.255.252       10.0.0.1 (HQ f0/0)      10.0.0.2 (DIST1)     10.0.0.3         HQ-Riyadh -> DIST1
+3   11.0.0.0 /30        255.255.255.252       11.0.0.1 (HQ f1/0)      11.0.0.2 (DIST2)     11.0.0.3         HQ-Riyadh -> DIST2
+4   13.0.0.0 /30        255.255.255.252       13.0.0.1 (Jed f0/0)     13.0.0.2 (DIST3)     13.0.0.3         B-Jeddah -> DIST3
+5   17.0.0.0 /30        255.255.255.252       17.0.0.1 (DIST5)        17.0.0.2 (DIST4)     17.0.0.3         Mekka — DIST5 <-> DIST4
+6   22.0.0.0 /30        255.255.255.252       22.0.0.1 (Mekka f0/0)   22.0.0.2 (ISP3)      22.0.0.3         B-Mekka -> ISP3
+7   23.0.0.0 /30        255.255.255.252       23.0.0.1 (Mekka)        23.0.0.2 (DIST5)     23.0.0.3         B-Mekka -> DIST5
+8   50.0.0.0 /30        255.255.255.252       50.0.0.1 (DIST1 e3/2)   50.0.0.2 (DIST2 e3/2) 50.0.0.3       HQ — DIST1 <-> DIST2 inter-link
+
+  NOTE: B-Mekka f1/1 = 192.168.1.128  (NAT Outside / ISP1 facing)
+  NOTE: Usable IPs per /30 = 2 only (.1 and .2)
+
+================================================================================
+2. GRE TUNNEL SUBNETS  — OSPF AREA 0  (/30)
+================================================================================
+
+Tunnel    Network          Mask                  Endpoint-A (.1)    Endpoint-B (.2)   Broadcast     Description
+--------  ---------------  --------------------  -----------------  ----------------  ------------  --------------------------
+tunnel1   60.0.0.0 /30    255.255.255.252       60.0.0.1 (HQ)      60.0.0.2 (ISP1)  60.0.0.3      HQ-Riyadh <-> ISP1
+tunnel2   70.0.0.0 /30    255.255.255.252       70.0.0.1 (HQ)      70.0.0.2 (Mekka) 70.0.0.3      HQ-Riyadh <-> B-Mekka
+tunnel3   80.0.0.0 /30    255.255.255.252       80.0.0.1 (Jeddah)  80.0.0.2 (Mekka) 80.0.0.3      B-Jeddah  <-> B-Mekka
+
+  NOTE: OSPF runs INSIDE these tunnels to exchange LAN routes between sites
+  NOTE: EIGRP routes are redistributed into OSPF at each border router
+
+================================================================================
+3. HQ — RIYADH  LAN SUBNETS  (EIGRP Domain)
+================================================================================
+
+Dept    Network              Mask               HSRP VIP (GW)   DIST1 SVI       DIST2 SVI       DHCP Range        Broadcast         Hosts
+------  -------------------  -----------------  --------------  --------------  --------------  ----------------  ----------------  -----
+HR      192.168.10.0 /24    255.255.255.0      192.168.10.1    192.168.10.2    192.168.10.3    .10 -> .254       192.168.10.255    254
+IT      192.168.20.0 /24    255.255.255.0      192.168.20.1    192.168.20.2    192.168.20.3    .10 -> .254       192.168.20.255    254
+FIN     192.168.30.0 /24    255.255.255.0      192.168.30.1    192.168.30.2    192.168.30.3    .10 -> .254       192.168.30.255    254
+SALES   192.168.40.0 /24    255.255.255.0      192.168.40.1    192.168.40.2    192.168.40.3    .10 -> .254       192.168.40.255    254
+
+  HSRP: VIP (.1) = Active Gateway | DIST1 = Active (priority 110) | DIST2 = Standby
+  VTP : DIST1 = VTP Server | DIST2, ACC-* = VTP Client
+
+================================================================================
+4. BRANCH — MEKKA  LAN SUBNETS  (EIGRP Domain)
+================================================================================
+
+VLAN  Dept      Network           Mask               HSRP VIP (GW)  DIST5 SVI     DIST4 SVI     DHCP Range    Broadcast       Hosts
+----  --------  ----------------  -----------------  -------------  ------------  ------------  ------------  --------------  -----
+10    USERS     90.0.10.0 /24    255.255.255.0      90.0.10.1      90.0.10.2     90.0.10.3     .10 -> .254   90.0.10.255     254
+20    IT        90.0.20.0 /24    255.255.255.0      90.0.20.1      90.0.20.2     90.0.20.3     .10 -> .254   90.0.20.255     254
+30    HR        90.0.30.0 /24    255.255.255.0      90.0.30.1      90.0.30.2     90.0.30.3     .10 -> .254   90.0.30.255     254
+40    SALES     90.0.40.0 /24    255.255.255.0      90.0.40.1      90.0.40.2     90.0.40.3     .10 -> .254   90.0.40.255     254
+99    DC/Mgmt   90.0.99.0 /24    255.255.255.0      90.0.99.1      90.0.99.2     90.0.99.3     .10 -> .254   90.0.99.255     254
+
+  HSRP: VIP (.1) = Active Gateway | DIST5 = Active | DIST4 = Standby
+  VTP : DIST5 = VTP Server | DIST4, IOU1, IOU2 = VTP Client
+
+================================================================================
+5. BRANCH — JEDDAH  LAN SUBNETS  (EIGRP Domain)
+================================================================================
+
+Dept      Network           Mask               HSRP VIP (GW)  DIST3 SVI     DHCP Range    Broadcast       Hosts
+--------  ----------------  -----------------  -------------  ------------  ------------  --------------  -----
+HR        19.0.10.0 /24    255.255.255.0      19.0.10.1      19.0.10.2     .10 -> .254   19.0.10.255     254
+IT        19.0.20.0 /24    255.255.255.0      19.0.20.1      19.0.20.2     .10 -> .254   19.0.20.255     254
+FIN       19.0.30.0 /24    255.255.255.0      19.0.30.1      19.0.30.2     .10 -> .254   19.0.30.255     254
+SALES     19.0.40.0 /24    255.255.255.0      19.0.40.1      19.0.40.2     .10 -> .254   19.0.40.255     254
+SERVER    19.0.99.0 /24    255.255.255.0      19.0.99.1      19.0.99.2     .10 -> .254   19.0.99.255     254
+
+  VTP: DIST3 = VTP Server | B-1 = VTP Client
+
+================================================================================
+6. DEVICE INTERFACE IP SUMMARY
+================================================================================
+
+--- HQ-Riyadh Router ---
+  f1/1      192.168.1.129        NAT Outside -> ISP1
+  f0/0      10.0.0.1             To DIST1 (NAT Inside)
+  f1/0      11.0.0.1             To DIST2 (NAT Inside)
+  tunnel2   70.0.0.1             GRE -> B-Mekka  (OSPF Area 0)
+
+--- B-Mekka Router ---
+  f1/1      192.168.1.128 <<<   NAT Outside -> ISP1
+  f0/0      22.0.0.1             To ISP3 (NAT Outside)
+  e0/0      23.0.0.1             To DIST5 (NAT Inside)
+  tunnel2   70.0.0.2             GRE -> HQ-Riyadh (OSPF Area 0)
+  tunnel3   80.0.0.2             GRE -> B-Jeddah  (OSPF Area 0)
+
+--- B-Jeddah Router ---
+  f0/0      13.0.0.1             To DIST3 (NAT Inside)
+  f1/1      192.168.1.130        NAT Outside -> ISP2
+  tunnel3   80.0.0.1             GRE -> B-Mekka  (OSPF Area 0)
+
+================================================================================
+7. STATIC ROUTES SUMMARY
+================================================================================
+
+--- Border Routers -> LAN Subnets (for DHCP return traffic & reachability) ---
+
+Router        Destination        Mask              Next-Hop     Purpose
+-----------   -----------------  ----------------  -----------  ------------------------------------
+HQ-Riyadh     192.168.10.0       255.255.255.0     10.0.0.2     HR   VLAN via DIST1
+HQ-Riyadh     192.168.20.0       255.255.255.0     10.0.0.2     IT   VLAN via DIST1
+HQ-Riyadh     192.168.30.0       255.255.255.0     10.0.0.2     FIN  VLAN via DIST1
+HQ-Riyadh     192.168.40.0       255.255.255.0     10.0.0.2     SALES VLAN via DIST1
+B-Mekka       90.0.10.0          255.255.255.0     23.0.0.2     USERS  VLAN via DIST5
+B-Mekka       90.0.20.0          255.255.255.0     23.0.0.2     IT     VLAN via DIST5
+B-Mekka       90.0.30.0          255.255.255.0     23.0.0.2     HR     VLAN via DIST5
+B-Mekka       90.0.40.0          255.255.255.0     23.0.0.2     SALES  VLAN via DIST5
+B-Mekka       90.0.99.0          255.255.255.0     23.0.0.2     DC/Mgmt VLAN via DIST5
+B-Jeddah      19.0.10.0          255.255.255.0     13.0.0.2     HR     VLAN via DIST3
+B-Jeddah      19.0.20.0          255.255.255.0     13.0.0.2     IT     VLAN via DIST3
+B-Jeddah      19.0.30.0          255.255.255.0     13.0.0.2     FIN    VLAN via DIST3
+B-Jeddah      19.0.40.0          255.255.255.0     13.0.0.2     SALES  VLAN via DIST3
+B-Jeddah      19.0.99.0          255.255.255.0     13.0.0.2     SERVER VLAN via DIST3
+
+--- Distribution Switches -> Default Route ---
+
+Switch          Destination   Mask        Next-Hop              Purpose
+--------------  ------------  ----------  --------------------  ---------------------------
+DIST1           0.0.0.0       0.0.0.0     10.0.0.1              Default -> HQ router
+DIST2           0.0.0.0       0.0.0.0     11.0.0.1              Default -> HQ router
+DIST5           0.0.0.0       0.0.0.0     23.0.0.1              Default -> Mekka router
+DIST4           0.0.0.0       0.0.0.0     23.0.0.1              Default -> Mekka router
+DIST3           0.0.0.0       0.0.0.0     13.0.0.1              Default -> Jeddah router
+
+--- ISP Routers -> GRE Packet Delivery ---
+
+ISP     Destination          Purpose
+------  -------------------  -------------------------------------------
+ISP1    192.168.1.128 /30   Static route to deliver GRE to border routers
+ISP2    192.168.1.128 /30   Static route to deliver GRE to border routers
+
+================================================================================
+8. INTER-VLAN ROUTING — SVI METHOD
+================================================================================
+
+  Method: Layer 3 SVIs on Distribution switches  (NOT router-on-a-stick)
+  Command: ip routing  (enabled on all DIST switches)
+
+  Site       L3 Switch(es)         SVIs Active              HSRP per VLAN
+  ---------  --------------------  -----------------------  -------------
+  Riyadh     DIST1 (Act) + DIST2   VLAN 10,20,30,40         YES
+  Mekka      DIST5 (Act) + DIST4   VLAN 10,20,30,40,99      YES
+  Jeddah     DIST3                 VLAN 10,20,30,40,99      YES
+
+  Traffic Flow:
+  PC (VLAN10) -> Trunk -> DIST SVI -> ip routing -> DIST SVI (VLAN20) -> PC
+                                           |
+                                    ip helper-address
+                                           |
+                                      DHCP Server
+
+  DHCP Relay: ip helper-address configured on every SVI
+              pointing to local DHCP server IP per branch
+
+================================================================================
+9. VTP DOMAIN SUMMARY
+================================================================================
+
+  Site       VTP Server    VTP Clients                  Suggested Domain
+  ---------  ------------  ---------------------------  ----------------
+  Riyadh     DIST1         DIST2, ACC-HR/IT/FIN/SALES   riyadh
+  Mekka      DIST5         DIST4, IOU1, IOU2            mekka
+  Jeddah     DIST3         B-1                          jeddah
+
+================================================================================
+10. ETHERCHANNEL SUMMARY
+================================================================================
+
+  Site     Devices                    Protocol    Mode            Ports
+  -------  -------------------------  ----------  --------------  ----------
+  Riyadh   DIST1 <-> ACC switches    LACP 802.3ad  Active/Passive  e1/x
+  Riyadh   DIST2 <-> ACC switches    LACP 802.3ad  Active/Passive  e1/x
+  Mekka    DIST5 <-> IOU1/IOU2       LACP          Active/Passive  e3/3
+  Mekka    DIST4 <-> IOU1/IOU2       LACP          Active/Passive  e3/3
+
+================================================================================
+SUBNET QUICK REFERENCE
+================================================================================
+
+  Prefix   Subnet Mask          Usable Hosts   Use Case
+  -------  -------------------  -------------  ----------------------------
+  /30      255.255.255.252      2              P2P WAN links, GRE tunnels
+  /24      255.255.255.0        254            LAN VLANs per department
+
+================================================================================
+================================================================================
+11. SECURITY SUMMARY
+================================================================================
+
+  Feature         Applied On                        Detail
+  --------------  --------------------------------  ------------------------------------
+  Telnet          Routers only (HQ · Mekka · Jeddah)  transport input telnet on VTY lines
+  Port Security   All access switch ports           Max 1 MAC, violation shutdown
+  BPDU Guard      PortFast access ports             Auto-shutdown on rogue switch detect
+  Enable Secret   All devices                       Encrypted password (c123)
+
+  NOTE: L3 Distribution switches have NO remote access configured
+  NOTE: Switches managed only via console or through routed path locally
+
+================================================================================
+  All subnets extracted and verified from GNS3 topology diagram.
+================================================================================

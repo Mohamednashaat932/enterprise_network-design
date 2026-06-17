@@ -1,0 +1,57 @@
+Jun 16 00:42:35.504 HYPERVISOR: Release 0.2.17-x86/Windows (tag 2017072410)
+Jun 16 00:42:35.504 HYPERVISOR: Started on IP = 127.0.0.1, TCP port = 45565.
+Jun 16 00:42:36.005 HYPERVISOR: exec_cmd: hypervisor version 
+Jun 16 00:42:36.006 HYPERVISOR: exec_cmd: hypervisor working_dir D:\ITI labs\enterprise_network-design\project-files\dynamips 
+Jun 16 00:42:36.007 GENERAL: working_dir=D:\ITI labs\enterprise_network-design\project-files\dynamips
+Jun 16 00:42:36.008 HYPERVISOR: exec_cmd: hypervisor working_dir D:\ITI labs\enterprise_network-design\project-files\dynamips\5fb1a7dc-656f-4ea7-b51a-904e5a60f596 
+Jun 16 00:42:36.009 GENERAL: working_dir=D:\ITI labs\enterprise_network-design\project-files\dynamips\5fb1a7dc-656f-4ea7-b51a-904e5a60f596
+Jun 16 00:42:36.010 HYPERVISOR: exec_cmd: vm create B-ALEX 3 c7200 
+Jun 16 00:42:36.017 VM: VM B-ALEX created.
+Jun 16 00:42:36.018 HYPERVISOR: exec_cmd: vm set_con_tcp_port B-ALEX 5020 
+Jun 16 00:42:36.019 HYPERVISOR: exec_cmd: c7200 get_mac_addr B-ALEX 
+Jun 16 00:42:36.019 HYPERVISOR: exec_cmd: vm get_status B-ALEX 
+Jun 16 00:42:36.020 HYPERVISOR: exec_cmd: vm slot_add_binding B-ALEX 0 0 C7200-IO-FE 
+Jun 16 00:42:36.021 HYPERVISOR: exec_cmd: vm set_disk0 B-ALEX 0 
+Jun 16 00:42:36.023 HYPERVISOR: exec_cmd: vm set_exec_area B-ALEX 64 
+Jun 16 00:42:36.023 HYPERVISOR: exec_cmd: vm get_status B-ALEX 
+Jun 16 00:42:36.024 HYPERVISOR: exec_cmd: vm set_idle_pc B-ALEX 0x60779800 
+Jun 16 00:42:36.026 HYPERVISOR: exec_cmd: vm set_ios B-ALEX C:/Users/0xNyteW0lf/GNS3/images/IOS/c7200-adventerprisek9_sna-mz.150-1.M.image 
+Jun 16 00:42:36.026 HYPERVISOR: exec_cmd: c7200 set_mac_addr B-ALEX ca03.2ddc.0000 
+Jun 16 00:42:36.027 HYPERVISOR: exec_cmd: vm set_nvram B-ALEX 512 
+Jun 16 00:42:36.028 HYPERVISOR: exec_cmd: vm set_ram B-ALEX 512 
+Jun 16 00:42:36.028 HYPERVISOR: exec_cmd: vm get_status B-ALEX 
+Jun 16 00:42:36.028 HYPERVISOR: exec_cmd: vm slot_add_binding B-ALEX 1 0 PA-2FE-TX 
+Jun 16 00:42:39.621 HYPERVISOR: exec_cmd: nio create_udp udp-6fece3f6-fcb6-47e5-acc6-3a2440880b5a 10023 127.0.0.1 10024 
+Jun 16 00:42:39.918 HYPERVISOR: exec_cmd: vm slot_add_nio_binding B-ALEX 1 1 udp-6fece3f6-fcb6-47e5-acc6-3a2440880b5a 
+Jun 16 00:42:39.919 HYPERVISOR: exec_cmd: vm get_status B-ALEX 
+Jun 16 00:42:40.175 HYPERVISOR: exec_cmd: nio create_udp udp-4de1c5db-fb9b-4385-82dd-f59b4f9638c5 10026 127.0.0.1 10027 
+Jun 16 00:42:40.179 HYPERVISOR: exec_cmd: vm slot_add_nio_binding B-ALEX 0 0 udp-4de1c5db-fb9b-4385-82dd-f59b4f9638c5 
+Jun 16 00:42:40.179 HYPERVISOR: exec_cmd: vm get_status B-ALEX 
+Jun 16 00:42:56.243 HYPERVISOR: exec_cmd: vm set_ghost_status B-ALEX 2 
+Jun 16 00:42:56.244 HYPERVISOR: exec_cmd: vm set_ghost_file B-ALEX D:\ITI labs\enterprise_network-design\project-files\dynamips\c7200-adventerprisek9_sna-mz.150-1.M.image-512.ghost 
+Jun 16 00:42:56.244 HYPERVISOR: exec_cmd: vm get_status B-ALEX 
+Jun 16 00:42:56.245 HYPERVISOR: exec_cmd: vm set_config B-ALEX configs\i3_startup-config.cfg configs\i3_private-config.cfg 
+Jun 16 00:42:56.245 HYPERVISOR: exec_cmd: vm start B-ALEX 
+Jun 16 00:43:26.541 HYPERVISOR: exec_cmd: vm extract_config B-ALEX 
+Jun 16 04:46:04.241 HYPERVISOR: exec_cmd: vm extract_config B-ALEX 
+Jun 16 05:05:51.553 HYPERVISOR: exec_cmd: vm get_status B-ALEX 
+Jun 16 05:05:51.553 HYPERVISOR: exec_cmd: vm stop B-ALEX 
+Jun 16 05:05:51.754 VM: VM B-ALEX shutdown.
+Jun 16 05:05:51.755 HYPERVISOR: exec_cmd: vm extract_config B-ALEX 
+Jun 16 05:06:01.893 HYPERVISOR: exec_cmd: vm set_ghost_status B-ALEX 2 
+Jun 16 05:06:01.893 HYPERVISOR: exec_cmd: vm set_ghost_file B-ALEX D:\ITI labs\enterprise_network-design\project-files\dynamips\c7200-adventerprisek9_sna-mz.150-1.M.image-512.ghost 
+Jun 16 05:06:01.894 HYPERVISOR: exec_cmd: vm get_status B-ALEX 
+Jun 16 05:06:01.894 HYPERVISOR: exec_cmd: vm set_config B-ALEX configs\i3_startup-config.cfg configs\i3_private-config.cfg 
+Jun 16 05:06:01.895 HYPERVISOR: exec_cmd: vm start B-ALEX 
+Jun 16 05:07:02.247 HYPERVISOR: exec_cmd: vm extract_config B-ALEX 
+Jun 16 05:26:23.289 HYPERVISOR: exec_cmd: vm get_status B-ALEX 
+Jun 16 05:26:23.291 HYPERVISOR: exec_cmd: vm stop B-ALEX 
+Jun 16 05:26:23.462 VM: VM B-ALEX shutdown.
+Jun 16 05:26:23.462 HYPERVISOR: exec_cmd: vm extract_config B-ALEX 
+Jun 16 05:26:24.787 HYPERVISOR: exec_cmd: vm get_status B-ALEX 
+Jun 16 05:26:24.788 HYPERVISOR: exec_cmd: vm extract_config B-ALEX 
+Jun 16 05:26:24.789 HYPERVISOR: exec_cmd: vm delete B-ALEX 
+Jun 16 05:26:24.789 VM: VM B-ALEX destroyed.
+Jun 16 05:26:24.791 HYPERVISOR: exec_cmd: hypervisor stop 
+Jun 16 05:26:25.131 HYPERVISOR: Stopped.
+Jun 16 05:26:25.131 GENERAL: reset done.

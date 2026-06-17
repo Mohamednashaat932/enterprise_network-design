@@ -1,0 +1,69 @@
+Jun 16 21:27:20.815 HYPERVISOR: Release 0.2.17-x86/Windows (tag 2017072410)
+Jun 16 21:27:20.816 HYPERVISOR: Started on IP = 127.0.0.1, TCP port = 49409.
+Jun 16 21:27:21.308 HYPERVISOR: exec_cmd: hypervisor version 
+Jun 16 21:27:21.308 HYPERVISOR: exec_cmd: hypervisor working_dir D:\ITI labs\enterprise_network-design\project-files\dynamips 
+Jun 16 21:27:21.308 GENERAL: working_dir=D:\ITI labs\enterprise_network-design\project-files\dynamips
+Jun 16 21:27:21.308 HYPERVISOR: exec_cmd: hypervisor working_dir D:\ITI labs\enterprise_network-design\project-files\dynamips\02e5cf7d-a5cd-4a49-a866-492b4e379d80 
+Jun 16 21:27:21.309 GENERAL: working_dir=D:\ITI labs\enterprise_network-design\project-files\dynamips\02e5cf7d-a5cd-4a49-a866-492b4e379d80
+Jun 16 21:27:21.311 HYPERVISOR: exec_cmd: vm create DHCP1 4 c7200 
+Jun 16 21:27:21.313 VM: VM DHCP1 created.
+Jun 16 21:27:21.314 HYPERVISOR: exec_cmd: vm set_con_tcp_port DHCP1 5029 
+Jun 16 21:27:21.314 HYPERVISOR: exec_cmd: c7200 get_mac_addr DHCP1 
+Jun 16 21:27:21.314 HYPERVISOR: exec_cmd: vm get_status DHCP1 
+Jun 16 21:27:21.314 HYPERVISOR: exec_cmd: vm slot_add_binding DHCP1 0 0 C7200-IO-FE 
+Jun 16 21:27:21.314 HYPERVISOR: exec_cmd: vm set_disk0 DHCP1 0 
+Jun 16 21:27:21.314 HYPERVISOR: exec_cmd: vm set_exec_area DHCP1 64 
+Jun 16 21:27:21.315 HYPERVISOR: exec_cmd: vm get_status DHCP1 
+Jun 16 21:27:21.315 HYPERVISOR: exec_cmd: vm set_idle_pc DHCP1 0x60779800 
+Jun 16 21:27:21.315 HYPERVISOR: exec_cmd: vm set_ios DHCP1 C:/Users/0xNyteW0lf/GNS3/images/IOS/c7200-adventerprisek9_sna-mz.150-1.M.image 
+Jun 16 21:27:21.316 HYPERVISOR: exec_cmd: c7200 set_mac_addr DHCP1 ca04.4228.0000 
+Jun 16 21:27:21.316 HYPERVISOR: exec_cmd: vm set_nvram DHCP1 512 
+Jun 16 21:27:21.316 HYPERVISOR: exec_cmd: vm set_ram DHCP1 512 
+Jun 16 21:27:21.317 HYPERVISOR: exec_cmd: vm get_status DHCP1 
+Jun 16 21:27:21.317 HYPERVISOR: exec_cmd: vm slot_add_binding DHCP1 1 0 PA-2FE-TX 
+Jun 16 21:27:31.230 HYPERVISOR: exec_cmd: nio create_udp udp-5b7e21a7-2f80-43f1-bd23-afb6724cf60c 10033 127.0.0.1 10034 
+Jun 16 21:27:31.555 HYPERVISOR: exec_cmd: vm slot_add_nio_binding DHCP1 0 0 udp-5b7e21a7-2f80-43f1-bd23-afb6724cf60c 
+Jun 16 21:27:31.556 HYPERVISOR: exec_cmd: vm get_status DHCP1 
+Jun 16 21:33:22.191 HYPERVISOR: exec_cmd: vm set_ghost_status DHCP1 2 
+Jun 16 21:33:22.192 HYPERVISOR: exec_cmd: vm set_ghost_file DHCP1 D:\ITI labs\enterprise_network-design\project-files\dynamips\c7200-adventerprisek9_sna-mz.150-1.M.image-512.ghost 
+Jun 16 21:33:22.192 HYPERVISOR: exec_cmd: vm get_status DHCP1 
+Jun 16 21:33:22.192 HYPERVISOR: exec_cmd: vm set_config DHCP1 configs\i4_startup-config.cfg configs\i4_private-config.cfg 
+Jun 16 21:33:22.193 HYPERVISOR: exec_cmd: vm start DHCP1 
+Jun 16 21:33:52.578 HYPERVISOR: exec_cmd: vm extract_config DHCP1 
+Jun 16 22:30:17.958 HYPERVISOR: exec_cmd: vm get_status DHCP1 
+Jun 16 22:30:17.959 HYPERVISOR: exec_cmd: vm stop DHCP1 
+Jun 16 22:30:18.381 VM: VM DHCP1 shutdown.
+Jun 16 22:30:18.382 HYPERVISOR: exec_cmd: vm extract_config DHCP1 
+Jun 16 22:32:15.075 HYPERVISOR: exec_cmd: vm set_ghost_status DHCP1 2 
+Jun 16 22:32:15.100 HYPERVISOR: exec_cmd: vm set_ghost_file DHCP1 D:\ITI labs\enterprise_network-design\project-files\dynamips\c7200-adventerprisek9_sna-mz.150-1.M.image-512.ghost 
+Jun 16 22:32:15.101 HYPERVISOR: exec_cmd: vm get_status DHCP1 
+Jun 16 22:32:15.102 HYPERVISOR: exec_cmd: vm set_config DHCP1 configs\i4_startup-config.cfg configs\i4_private-config.cfg 
+Jun 16 22:32:15.102 HYPERVISOR: exec_cmd: vm start DHCP1 
+Jun 16 22:32:45.435 HYPERVISOR: exec_cmd: vm extract_config DHCP1 
+Jun 16 22:35:24.177 HYPERVISOR: exec_cmd: vm set_ghost_status DHCP1 2 
+Jun 16 22:35:24.178 HYPERVISOR: exec_cmd: vm set_ghost_file DHCP1 D:\ITI labs\enterprise_network-design\project-files\dynamips\c7200-adventerprisek9_sna-mz.150-1.M.image-512.ghost 
+Jun 16 22:35:24.178 HYPERVISOR: exec_cmd: vm get_status DHCP1 
+Jun 16 22:35:45.808 HYPERVISOR: exec_cmd: vm set_ghost_status DHCP1 2 
+Jun 16 22:35:45.809 HYPERVISOR: exec_cmd: vm set_ghost_file DHCP1 D:\ITI labs\enterprise_network-design\project-files\dynamips\c7200-adventerprisek9_sna-mz.150-1.M.image-512.ghost 
+Jun 16 22:35:45.810 HYPERVISOR: exec_cmd: vm get_status DHCP1 
+Jun 16 22:47:50.785 HYPERVISOR: exec_cmd: vm get_status DHCP1 
+Jun 16 22:47:50.786 HYPERVISOR: exec_cmd: vm stop DHCP1 
+Jun 16 22:47:50.922 VM: VM DHCP1 shutdown.
+Jun 16 22:47:50.923 HYPERVISOR: exec_cmd: vm extract_config DHCP1 
+Jun 16 22:48:25.398 HYPERVISOR: exec_cmd: vm set_ghost_status DHCP1 2 
+Jun 16 22:48:25.398 HYPERVISOR: exec_cmd: vm set_ghost_file DHCP1 D:\ITI labs\enterprise_network-design\project-files\dynamips\c7200-adventerprisek9_sna-mz.150-1.M.image-512.ghost 
+Jun 16 22:48:25.398 HYPERVISOR: exec_cmd: vm get_status DHCP1 
+Jun 16 22:48:25.399 HYPERVISOR: exec_cmd: vm set_config DHCP1 configs\i4_startup-config.cfg configs\i4_private-config.cfg 
+Jun 16 22:48:25.399 HYPERVISOR: exec_cmd: vm start DHCP1 
+Jun 16 22:48:55.707 HYPERVISOR: exec_cmd: vm extract_config DHCP1 
+Jun 16 23:25:35.488 HYPERVISOR: exec_cmd: vm get_status DHCP1 
+Jun 16 23:25:35.488 HYPERVISOR: exec_cmd: vm stop DHCP1 
+Jun 16 23:25:35.934 VM: VM DHCP1 shutdown.
+Jun 16 23:25:35.935 HYPERVISOR: exec_cmd: vm extract_config DHCP1 
+Jun 16 23:25:37.338 HYPERVISOR: exec_cmd: vm get_status DHCP1 
+Jun 16 23:25:37.339 HYPERVISOR: exec_cmd: vm extract_config DHCP1 
+Jun 16 23:25:37.343 HYPERVISOR: exec_cmd: vm delete DHCP1 
+Jun 16 23:25:37.343 VM: VM DHCP1 destroyed.
+Jun 16 23:25:37.349 HYPERVISOR: exec_cmd: hypervisor stop 
+Jun 16 23:25:37.767 HYPERVISOR: Stopped.
+Jun 16 23:25:37.767 GENERAL: reset done.
